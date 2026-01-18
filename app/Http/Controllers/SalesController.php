@@ -58,7 +58,7 @@ class SalesController extends Controller
             /**
              * calcualting item's total price
             **/
-            $total_price = ($request->quantity) * ($sold_product->price);
+            $total_price = $request->quantity * ($sold_product->price - $sold_product->discount);
             Sales::create([
                 'product_id'=>$request->product,
                 'quantity'=>$request->quantity,
@@ -106,7 +106,7 @@ class SalesController extends Controller
     {
         $this->validate($request,[
             'product'=>'required',
-            'quantity'=>'required|integer'
+            'quantity'=>'required|integer|min:1'
         ]);
         $sold_product = Product::find($request->product);
         
@@ -125,7 +125,7 @@ class SalesController extends Controller
             /**
              * calcualting item's total price
             **/
-            $total_price = ($request->quantity) * ($sold_product->price);
+            $total_price = $request->quantity * ($sold_product->price - $sold_product->discount);
             Sales::create([
                 'product_id'=>$request->product,
                 'quantity'=>$request->quantity,
